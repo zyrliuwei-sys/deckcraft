@@ -173,9 +173,22 @@ html {
   color: var(--color-dc-accent);
   box-shadow: 0 1px 3px var(--color-dc-shadow);
 }
-.dc-login-link {
+.dc-account-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   flex: none;
+}
+.dc-login-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: none;
+  min-height: 40px;
+  min-width: 40px;
   padding: 8px 10px;
+  border: var(--rule-dc);
   border-radius: var(--radius-dc-button);
   font-size: 14px;
   font-weight: 600;
@@ -1183,7 +1196,7 @@ html {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 1100px) {
+@media (max-width: 1280px) {
   .dc-desktop-nav,
   .dc-header-open,
   .dc-github-link {
@@ -1216,6 +1229,8 @@ html {
     color: var(--color-dc-accent);
     font-weight: 600;
   }
+}
+@media (max-width: 1100px) {
   .dc-features-layout {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -1256,6 +1271,9 @@ html {
   }
   .dc-login-link {
     padding-inline: 6px;
+  }
+  .dc-header-actions .dc-admin-link {
+    display: none;
   }
   .dc-site .dc-theme-switch button {
     width: 28px;
@@ -1327,6 +1345,11 @@ html {
   }
   .dc-footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 380px) {
+  .dc-login-label {
+    display: none;
   }
 }
 @media (prefers-reduced-motion: reduce) {

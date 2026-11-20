@@ -3,19 +3,24 @@ import {
   ArrowRight,
   ArrowUpRight,
   Github,
+  LogIn,
   Menu,
   Moon,
+  Shield,
   Sun,
   X,
 } from 'lucide-react';
 import { useTheme } from 'next-themes';
 
+import { useSession } from '@/core/auth/client';
 import { Link } from '@/core/i18n/navigation';
 import { envConfigs } from '@/config';
 import { deckcraftLinks } from '@/config/deckcraft';
 import { m } from '@/paraglide/messages.js';
 import { getLocale } from '@/paraglide/runtime.js';
+import { useUserPermissions } from '@/hooks/use-user-permissions';
 import { FooterBadgeList } from '@/components/footer-badge-list';
+import { SiteUserMenu } from '@/components/site-user-menu';
 import { getGuides, PRACTICAL_GUIDE_SLUGS } from '@/content/guides';
 
 import '@/styles/deckcraft.css';
@@ -66,6 +71,9 @@ export function DeckcraftHeader() {
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
   const { resolvedTheme, setTheme } = useTheme();
+  const { data: session } = useSession();
+  const { data: permissions } = useUserPermissions(!!session?.user);
+  const isAdmin = !!session?.user && permissions?.isAdmin === true;
   const english = getLocale() === 'en';
   useEffect(() => setMounted(true), []);
   const links = [
@@ -127,6 +135,34 @@ export function DeckcraftHeader() {
           >
             <Github size={19} />
           </a>
+          <div className="dc-account-actions">
+            {session?.user ? (
+              <>
+                {isAdmin && (
+                  <Link href="/admin" className="dc-login-link dc-admin-link">
+                    <Shield size={16} aria-hidden="true" />
+                    {m['common.systems.admin']()}
+                  </Link>
+                )}
+                <SiteUserMenu
+                  name={session.user.name || session.user.email}
+                  email={session.user.email}
+                  image={session.user.image}
+                />
+              </>
+            ) : (
+              <Link
+                href="/sign-in?callbackUrl=%2Fadmin"
+                className="dc-login-link"
+                aria-label={m['common.nav.sign_in']()}
+              >
+                <LogIn size={16} aria-hidden="true" />
+                <span className="dc-login-label">
+                  {m['common.nav.sign_in']()}
+                </span>
+              </Link>
+            )}
+          </div>
           <Link href="/app" className="dc-button dc-header-open">
             {m['dc.open']()}
             <ArrowUpRight size={15} />
@@ -158,6 +194,12 @@ export function DeckcraftHeader() {
               <ArrowUpRight size={16} />
             </Link>
           ))}
+          {isAdmin && (
+            <Link href="/admin" onClick={() => setOpen(false)}>
+              {m['common.systems.admin']()}
+              <Shield size={16} aria-hidden="true" />
+            </Link>
+          )}
           <Link href="/app" onClick={() => setOpen(false)}>
             {m['dc.open']()}
             <ArrowRight size={16} />

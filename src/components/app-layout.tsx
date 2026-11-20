@@ -105,7 +105,9 @@ export function AppLayout({
     if (permissionsQuery.isPending) return;
 
     if (permissionsQuery.isError || !isAdmin) {
-      router.push(unauthorizedRedirect);
+      if (redirectingRef.current) return;
+      redirectingRef.current = true;
+      router.replace(unauthorizedRedirect);
     }
   }, [
     isPending,
